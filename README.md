@@ -34,9 +34,9 @@ Bound-step goals (**T3** Keccak-f[1600] AND-gate count and **T4** hash-based sig
 
 ---
 
-## Active Enrolled Milestone: Rung `T1.1` (`a1-qrom-collision-bound-capped`)
+## Launch Milestone: Rung `T1.1` (`a1-qrom-collision-bound-capped`)
 
-Only **Rung `T1.1`** is enrolled on `ResearchV6` at launch (`1,500` bonus points, leaving `10,500` inside Summit `T1`'s `<= 12,000` parity budget for `T1.2`–`T1.5` and the `T1` summit milestone):
+Only **Rung `T1.1`** was enrolled on `ResearchV6` at launch (`1,500` bonus points, leaving `10,500` inside Summit `T1`'s `<= 12,000` parity budget for `T1.2`–`T1.5` and the `T1` summit milestone):
 
 - **Milestone ID:** `a1-qrom-collision-bound-capped`
 - **Title:** `T1.1 Quantum collision bound in the compressed-oracle model (C <= 64)`
@@ -67,13 +67,26 @@ theorem qrom_collision_bound_capped :
 
 - **Summit statement:** `leanXMSS` is strongly unforgeable against a quantum adversary in the quantum random-oracle model, with an explicit concrete bound.
 - **Upstream:** `leanEthereum/leanVM` issue `#1056` and draft PR `#760`; `Verified-zkEVM/VCVio` issue `#966`.
-- **Ladder:**
-  - **`T1.1` (ENROLLED NOW):** `a1-qrom-collision-bound-capped` (`+1,500` pts, `reserve_bps: 4000`, `20d40d02...`) — QROM collision bound `≤ C * (q + 2)^3 / |Y|` with `C ≤ 64`.
-  - **`T1.2` (planned):** Quantum preimage bound (`A2`).
-  - **`T1.3` (planned):** Quantum target second-preimage bound, single-target then multi-target (`A3`).
-  - **`T1.4` (planned):** Reusable compressed-oracle library theorems rather than one-off bounds.
-  - **`T1.5` (planned):** One `WOTS+C` signature is unforgeable against a quantum adversary (`A4`).
-  - **`T1` Summit (planned):** Explicit quantum strong unforgeability bound for `leanXMSS`.
+- **Status:** T1.1–T1.5 and the T1 summit have verified QROM proofs. For the upstream specification, #239 fixes signing requests in advance and #576 allows adaptive requests.
+
+Each row links to the submission and Lean artifact on `research` and the corresponding verification report on `evidence`. Numbers refer to upstream PRs recorded in those reports.
+
+| Stage | Verified scope | Sources |
+| --- | --- | --- |
+| T1.1 (A1) | QROM collision bound with `C = 4 ≤ 64`. | #2 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/a1-qrom-collision-bound-capped.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/a1-qrom-collision-bound-capped.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-2-a44654984c1e-d765d4bf891d.json) |
+| T1.2 (A2) | Single- and multi-target preimage bounds. | #3 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/a2-qrom-preimage-bound.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/a2-qrom-preimage-bound.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-3-d385adc6c093-add9229dfca1.json) |
+| T1.3 (A3) | Second-preimage bounds for one or more fixed targets. | #5 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/a3-qrom-second-preimage-bound.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/a3-qrom-second-preimage-bound.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-5-deeee0a54ad2-af9ee50ed28f.json) |
+| T1.4 | Reusable compressed-oracle recording library and non-adaptive multi-user security for abstract `leanXMSS`. | #37 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/t1-4-compressed-oracle-mu-xmss.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/t1-4-compressed-oracle-mu-xmss.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-37-0196b7096ec5-f5f527b88285.json) |
+| T1.5 (A4) | One-time `WOTS+C` unforgeability for a fixed signing message. | #8 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/a4-wots-c-qrom-unforgeability.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/a4-wots-c-qrom-unforgeability.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-8-5db399dec565-7fea6ada8fea.json) |
+| T1 (abstract) | Non-adaptive multi-user strong unforgeability with target-sum grinding and seed-derived keys. | #78 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-78-260af4d35a1f-db444da86d26.json) |
+| T1 (upstream) | Strong unforgeability for `Statement.LeanXmss` with leaves and messages fixed before key generation. | #239 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/t1-leanxmss-upstream-spec-qrom-strong-unforgeability-fixed-msgs.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-239-623a3350c4e1-45630a45858c.json) |
+| T1 (adaptive) | Strong unforgeability with adaptive choice of leaves and messages. | #576 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-576-7178b9053949-fe2603bb8aac.json) |
+| Stopping time | A single user with an adaptive stopping time for signing requests. | #804 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-stopping-time-qrom-suf.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/t1-leanxmss-upstream-stopping-time-qrom-suf.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-804-af775a4290c6-60395c0f5dca.json) |
+| Leaf binding | Binds the leaf to the message by signing a digest of the pair. | #670 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/t1-leanxmss-duty-lifted-leaf-binding-qrom-suf.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/t1-leanxmss-duty-lifted-leaf-binding-qrom-suf.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-670-177979adcf6b-44d27cf1d264.json) |
+| Key disclosure | Adaptive multi-user security with raw-key disclosure, restricted to targets whose keys remain undisclosed. | #750 [submission](https://github.com/verlianmr/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-mu-corr-qrom-suf.json) · [artifact](https://github.com/verlianmr/pq-theory/blob/research/research/artifacts/t1-leanxmss-upstream-adaptive-mu-corr-qrom-suf.json) · [report](https://github.com/verlianmr/pq-theory/blob/evidence/reports/pr-750-25ee114af6a6-a06064be03c8.json) |
+
+The last three results extend the adaptive setting separately. See [Celah terbuka](docs/celah-terbuka.md) (Indonesian) for the limits of the QROM model, leaf-state recovery and the missing joint theorem.
+
 - *Note on `O4` / `Q1` / `Q2` (`LeanVM/Protocol/*`):* Additional quantum-soundness rungs referencing `LeanVM/Protocol/*` (`Clean` + `ArkLib`) wait for the unified `D7 + VCVio#1509` verifier image update.
 
 ### Summit `T2`: Machine-checked Keccak-f[1600] differential trail bounds
